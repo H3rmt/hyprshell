@@ -2,8 +2,9 @@ use crate::data::{SortConfig, collect_data};
 use crate::next::{find_next_client, find_next_workspace};
 #[cfg(feature = "live_windows")]
 use crate::shared::refresh_captures;
-use crate::shared::{Workspaces, WorkspacesInit, WorkspacesInput};
-use core_lib::{Active, ByFirst, Direction, HyprlandData, SWITCH_NAMESPACE};
+use crate::shared::{Workspaces, WorkspacesInit, WorkspacesInput, WorkspacesOutput};
+use crate::switch::clients::ClientsOutput;
+use core_lib::{Active, ByFirst, ClientId, Direction, HyprlandData, SWITCH_NAMESPACE, WorkspaceId};
 use exec_lib::switch::{switch_client, switch_workspace};
 #[cfg(feature = "live_windows")]
 use exec_lib::wayland_capture::CaptureManager;
@@ -62,6 +63,8 @@ pub enum SwitchRootInput {
     Switch(Direction),
     CloseSwitch(bool),
     CloseCurrentItem,
+    ClickedWorkspace(WorkspaceId),
+    ClickedClient(ClientId),
     ReloadSwitch,
     #[cfg(feature = "live_windows")]
     RefreshThumbnails,
@@ -126,12 +129,17 @@ impl SimpleComponent for SwitchRoot {
 
         let items: FactoryVecDeque<Workspaces> = FactoryVecDeque::builder()
             .launch(gtk::FlowBox::default())
-            .detach();
+            .forward(sender.input_sender(), |msg| match msg {
+                WorkspacesOutput::Clicked(ws) => SwitchRootInput::ClickedWorkspace(ws),
+                WorkspacesOutput::ClickedC(id) => SwitchRootInput::ClickedClient(id),
+            });
 
         let clients_only: FactoryVecDeque<crate::switch::clients::Clients> =
             FactoryVecDeque::builder()
                 .launch(gtk::FlowBox::default())
-                .detach();
+                .forward(sender.input_sender(), |msg| match msg {
+                    ClientsOutput::Clicked(id) => SwitchRootInput::ClickedClient(id),
+                });
 
         let model = Self {
             general: init.general,
@@ -216,6 +224,30 @@ impl SimpleComponent for SwitchRoot {
                     trace!("not open");
                 }
                 sender.input_sender().emit(SwitchRootInput::ReloadSwitch);
+            }
+            SwitchRootInput::ClickedClient(id) => {
+                if self.open {
+                    self.data.active.client = Some(id);
+                    self.open = false;
+                    self.close_switch(true);
+                }
+            }
+            SwitchRootInput::ClickedWorkspace(id) => {
+                if self.open {
+                    let monitor = self
+                        .data
+                        .hypr_data
+                        .workspaces
+                        .find_by_first(&id)
+                        .map_or(self.data.active.monitor, |workspace| workspace.monitor);
+                    self.data.active = Active {
+                        client: None,
+                        workspace: id,
+                        monitor,
+                    };
+                    self.open = false;
+                    self.close_switch(true);
+                }
             }
             SwitchRootInput::ReloadSwitch => {
                 if self.open {
