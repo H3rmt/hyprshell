@@ -7,6 +7,8 @@ use hyprland::prelude::{HyprData, HyprDataVec};
 use hyprland::window_rule::{LayerEffect, LayerMatch, LayerRule};
 use tracing::trace;
 
+mod cleanup;
+
 const HYPRSHELL_BIND_DESCRIPTION_PREFIX: &str = "hyprshell-keybind: ";
 
 pub fn apply_layerrules() -> anyhow::Result<()> {
@@ -99,46 +101,50 @@ fn flags_for_behavior(behavior: ExecBindBehavior, desc: String) -> Vec<Flag> {
 /// registering the current set can leave stale binds behind when the config changes.
 #[tracing::instrument]
 pub fn remove_hyprshell_keybinds() -> anyhow::Result<()> {
-    let binds = Binds::get()?.to_vec();
-    let hyprshell_binds = binds.into_iter().filter(|bind| {
-        bind.description
-            .starts_with(HYPRSHELL_BIND_DESCRIPTION_PREFIX)
-    });
-
-    for bind in hyprshell_binds {
-        let mods = mods_from_mask(bind.modmask);
-        let key = if bind.key.is_empty() {
-            format!("code:{}", bind.keycode)
-        } else {
-            bind.key
-        };
-
-        tracing::trace!(?mods, %key, "unregistering hyprshell keybind");
-        Binding {
-            mods,
-            key,
-            // `bind_new::Binding::unbind` only uses the key and modifiers.
-            dispatcher: Dispatch::ExecCmd(String::new(), None),
-            flags: Vec::new(),
-        }
-        .unbind()?;
-    }
-
-    Ok(())
+    cleanup::remove(
+        || Ok(Binds::get()?.to_vec()),
+        |chord| {
+            let mods = mods_from_mask(chord.modmask);
+            let key = chord.key.clone();
+            tracing::trace!(?mods, %key, "unregistering hyprshell keybind");
+            let mut binding = Binding {
+                mods,
+                key,
+                dispatcher: Dispatch::ExecCmd(String::new(), None),
+                flags: Vec::new(),
+            };
+            binding.unbind()?;
+            if let Some(modifier) = implicit_modifier(&chord.key) {
+                binding.mods.retain(|candidate| *candidate != modifier);
+                binding.unbind()?;
+            }
+            Ok(())
+        },
+    )
 }
 
 fn mods_from_mask(mask: u16) -> Vec<HyprlandMod> {
     // These are the XKB modifier-mask bits used by Hyprland's `binds` JSON.
     // Hyprshell keybinds use the four modifiers represented by its config.
     [
-        (1, HyprlandMod::Shift),
         (4, HyprlandMod::Ctrl),
         (8, HyprlandMod::Alt),
         (64, HyprlandMod::Super),
+        (1, HyprlandMod::Shift),
     ]
     .into_iter()
     .filter_map(|(bit, modifier)| (mask & bit != 0).then_some(modifier))
     .collect()
+}
+
+fn implicit_modifier(key: &str) -> Option<HyprlandMod> {
+    match key {
+        "control_l" | "control_r" => Some(HyprlandMod::Ctrl),
+        "alt_l" | "alt_r" => Some(HyprlandMod::Alt),
+        "super_l" | "super_r" => Some(HyprlandMod::Super),
+        "shift_l" | "shift_r" => Some(HyprlandMod::Shift),
+        _ => None,
+    }
 }
 
 fn dispatcher_for_bind(bind: &ExecBind, exec: String) -> Dispatch {
@@ -182,7 +188,7 @@ mod tests {
     fn modifier_mask_is_converted_to_hyprland_modifiers() {
         assert_eq!(
             mods_from_mask(1 | 4 | 64),
-            vec![HyprlandMod::Shift, HyprlandMod::Ctrl, HyprlandMod::Super]
+            vec![HyprlandMod::Ctrl, HyprlandMod::Super, HyprlandMod::Shift]
         );
     }
 
