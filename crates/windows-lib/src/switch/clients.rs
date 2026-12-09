@@ -37,7 +37,9 @@ pub struct ClientsInit {
 }
 
 #[derive(Debug)]
-pub enum ClientsOutput {}
+pub enum ClientsOutput {
+    Clicked(ClientId),
+}
 
 #[relm4::factory(pub)]
 impl FactoryComponent for Clients {
@@ -53,6 +55,7 @@ impl FactoryComponent for Clients {
                 #[watch]
                 set_css_classes: if self.active { &["active", "client"] } else { &["client"] },
                 set_cursor_from_name: Some("pointer"),
+                connect_clicked[sender, id = self.id] => move |_| sender.output_sender().emit(ClientsOutput::Clicked(id)),
                 set_width_request: scale(self.monitor_data.width, self.scale),
                 set_height_request: scale(self.monitor_data.height, self.scale),
                 gtk::Frame {
@@ -109,7 +112,7 @@ impl FactoryComponent for Clients {
         _index: &DynamicIndex,
         root: Self::Root,
         _returned_widget: &<Self::ParentWidget as relm4::factory::FactoryView>::ReturnedWidget,
-        _sender: FactorySender<Self>,
+        sender: FactorySender<Self>,
     ) -> Self::Widgets {
         let widgets = view_output!();
 
