@@ -103,6 +103,10 @@ const NEW_VERSION_INFOS: &[(&str, &str)] = &[
         "4.10.10",
         "Version 4.10.10 fixes the switcher being stuck when releasing modifier key.",
     ),
+    (
+        "4.10.11",
+        "Version 4.10.11 lets you focus windows by clicking them in the switcher and fixes event parsing for named workspaces.",
+    ),
 ];
 
 /// Checks if the current version is newer than the cached version.
