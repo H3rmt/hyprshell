@@ -779,11 +779,14 @@ macro_rules! parse_int {
         parse_int!($int, event: $event => WorkspaceId)
     };
     ($int:expr, event: $event:literal => $int_type:ty) => {
+        // Hyprland sends workspace addresses rather than numeric ids in
+        // movewindowv2 and the workspace* events, so a named workspace such
+        // as "1A" fails an integer parse. Aborting the stream for one event
+        // also ends the listener, including its configreloaded handler.
+        // Fall back to the type's default instead.
         ($int
             .parse::<$int_type>()
-            .map_err(|e|
-                HyprError::Internal(format!(concat!($event, ": invalid integer error: {}"), e))
-             )?
+            .unwrap_or_default()
         )
     };
 
