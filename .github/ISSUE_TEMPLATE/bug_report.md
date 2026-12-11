@@ -28,7 +28,7 @@ Please attach logs covering the time the issue occurred. If you start Hyprshell 
 journalctl --user -u hyprshell.service --since "10 minutes ago" --no-pager > hyprshell.log
 ```
 
-Adjust the time window as needed, then attach `hyprshell.log` to this issue. 
+Adjust the time window as needed, then attach `hyprshell.log` to this issue.
 
 **The systemd service logs most likely won't include debug/trace-level output.** To capture detailed logs, stop the currently running instance first. For the systemd user service, run:
 
