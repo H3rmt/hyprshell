@@ -1,5 +1,78 @@
 # Changelog
 
+## [4.11.0](https://github.com/H3rmt/hyprshell/compare/v4.10.8...v4.11.0) (2026-12-11)
+
+
+### Features
+
+* add live window thumbnails to Switch and Overview ([5bd2c1d](https://github.com/H3rmt/hyprshell/commit/5bd2c1d531547a176bc94e25c04ed82cf2f5ad72))
+* add reload hyprshell functionality ([52dfb9a](https://github.com/H3rmt/hyprshell/commit/52dfb9ab7483c63a8c78ddf1d590d2ef4c487acc))
+* add secondary modifier for launch to open children ([cc4c02e](https://github.com/H3rmt/hyprshell/commit/cc4c02eb774be4288e10e0acd71f8764f7ad699c))
+* **capture:** add performance instrumentation traces ([5e2485d](https://github.com/H3rmt/hyprshell/commit/5e2485d63dbb8340973b6c31d25431a8551ed726))
+* **capture:** add static capture mode for thumbnail_refresh_ms=0 ([3fd4ea7](https://github.com/H3rmt/hyprshell/commit/3fd4ea77806f8c8a8aa916f93f96555954539652))
+* distribute all licenses to users ([ad6ff85](https://github.com/H3rmt/hyprshell/commit/ad6ff85ee32cf34a6b0603253d0a6be7c51f560f))
+* **exec-lib/wayland_capture:** debug logs ([a54c8a7](https://github.com/H3rmt/hyprshell/commit/a54c8a7802e7402e7997944b6efb890f63dcfe8c))
+* fix icon loading for desktop file overrides. ([4b766be](https://github.com/H3rmt/hyprshell/commit/4b766be8c958dcb65a8854cc6d44f3d6e656a84c))
+* improve css customizations, added box shadow, added more themes ([c3ad9d7](https://github.com/H3rmt/hyprshell/commit/c3ad9d7cda89863771ab46bad1f15094360c3482))
+* **switch:** focus the clicked window ([8ec0098](https://github.com/H3rmt/hyprshell/commit/8ec00981ce80d929f0e185bdca730858a2a856f9))
+* **switch:** focus the clicked window ([1f6e302](https://github.com/H3rmt/hyprshell/commit/1f6e302d6408df693c8b8d59555892325e77fda2))
+* **windows-lib/overview:** live thumbnails ([c51daae](https://github.com/H3rmt/hyprshell/commit/c51daae67f45e07b387f8eeaefe1371d586510bd))
+* **windows-lib:** enable client-picture CSS class on thumbnails ([4fdcb3c](https://github.com/H3rmt/hyprshell/commit/4fdcb3c4c4edc30cf5021a3ce2b1e79fad219383))
+
+
+### Bug Fixes
+
+* add option to limit math plugin to character ([712a863](https://github.com/H3rmt/hyprshell/commit/712a863d9c1a0d0d43aca03ef2b1f33a8e1f3cfa))
+* add top_offset and calc char to settings ui ([712a863](https://github.com/H3rmt/hyprshell/commit/712a863d9c1a0d0d43aca03ef2b1f33a8e1f3cfa))
+* **capture_utils:** handle errors and fix code quality ([75b9fbf](https://github.com/H3rmt/hyprshell/commit/75b9fbf58f259f59b4692d2363b64678299599da))
+* fix bundled logout action ([519c366](https://github.com/H3rmt/hyprshell/commit/519c366240679d3c541627b00e817cbf134d5019))
+* **hyprland:** tolerate workspace addresses in event parsing ([a5a0953](https://github.com/H3rmt/hyprshell/commit/a5a095331fe39497a3b5a42bbe915d0a5f4afabe))
+* **hyprland:** tolerate workspace addresses in event parsing ([11b64d7](https://github.com/H3rmt/hyprshell/commit/11b64d7056699bb8f03447b28809fe86a60364b8))
+* improve live image ui ([a32cd5d](https://github.com/H3rmt/hyprshell/commit/a32cd5d776f332bb4b1a75c455cfb4cc50739076))
+* make generate config more pretty ([4b766be](https://github.com/H3rmt/hyprshell/commit/4b766be8c958dcb65a8854cc6d44f3d6e656a84c))
+* **nix-flake:** update flake.lock ([b3577d7](https://github.com/H3rmt/hyprshell/commit/b3577d7902c1eb35d3ae6bad6c2b65c35fc568ac))
+* **nix-flake:** update flake.lock ([f01ff12](https://github.com/H3rmt/hyprshell/commit/f01ff12e85b2318f87ba8b4fa812dc108be03fb7))
+* **nix-flake:** update flake.lock ([208910b](https://github.com/H3rmt/hyprshell/commit/208910b42ed487f146d2d1253377e7ffb95a796a))
+* **nix-flake:** update flake.lock ([cc53556](https://github.com/H3rmt/hyprshell/commit/cc5355693cc98af4b172b387cbe95a18e1e150e8))
+* **nix-flake:** update flake.lock ([58a1352](https://github.com/H3rmt/hyprshell/commit/58a13520b37fec27c0fce0e1e0d564b1d1b9bb2c))
+* **nix-flake:** update flake.lock ([a3ae8ff](https://github.com/H3rmt/hyprshell/commit/a3ae8ffb9461df795d7380bea41b83d50aa086e1))
+* **nix-flake:** update flake.lock ([dce4506](https://github.com/H3rmt/hyprshell/commit/dce45069922d99bd702999de260f9ca19cdea957))
+* **nix-flake:** update flake.lock ([ee8233a](https://github.com/H3rmt/hyprshell/commit/ee8233a5063d12b38f5ce63dcf5f603e6eac5377))
+* **nix-flake:** update flake.lock ([fc57a32](https://github.com/H3rmt/hyprshell/commit/fc57a3298dc7f8046d6568871e0ac513be833df2))
+* **nix-flake:** update flake.lock ([1c9eab0](https://github.com/H3rmt/hyprshell/commit/1c9eab0fedf63ee967c70baca6b80f79f01cbb94))
+* **nix-flake:** update flake.lock ([e0a94b7](https://github.com/H3rmt/hyprshell/commit/e0a94b74fb148d403ea4d3143f26e0f1271ef322))
+* **nix-flake:** update flake.lock ([ceaf4e0](https://github.com/H3rmt/hyprshell/commit/ceaf4e0f1feefaefd9aa6746905a283ceaaa11f0))
+* reduce external dependencies ([c8c4166](https://github.com/H3rmt/hyprshell/commit/c8c41664363e6a436bf5b677acaca2f54d460118))
+* remove nowadays fixed relm4 components workaround ([e17b6d6](https://github.com/H3rmt/hyprshell/commit/e17b6d68272935166f6ce09d17185e01ede21a91))
+* **switch,overview:** fix formatting and remove unwrap ([401c9df](https://github.com/H3rmt/hyprshell/commit/401c9dfe45062d5e6943e7c18ceff3cf775efd36))
+* **wayland_capture:** fix clippy warnings and error handling ([5244498](https://github.com/H3rmt/hyprshell/commit/5244498156948d8c002926b06545bd7a1c81afbd))
+* **windows-lib/root:** live thumbnails when switch_workspaces=true ([8ad7892](https://github.com/H3rmt/hyprshell/commit/8ad7892d2d91d67303a272b3bd88af8206fe08cd))
+* **windows-lib:** first capture appear quickly regardless of refresh time ([04ca06b](https://github.com/H3rmt/hyprshell/commit/04ca06bd3649b2d0d1b29e0480dea5a578c3288d))
+* **windows-lib:** fix clippy warnings in our code ([ff5a521](https://github.com/H3rmt/hyprshell/commit/ff5a5213ddc3950a37c8f6e8afb666a868555060))
+* **workspaces:** restore get_client_id and client_count ([d3821e2](https://github.com/H3rmt/hyprshell/commit/d3821e29f732840cf1bba0090a8b7d14ef051018))
+
+
+### Code Refactoring
+
+* **capture:** resolve remaining clippy warnings ([d843a6e](https://github.com/H3rmt/hyprshell/commit/d843a6eb08c70d5d966eb03e29dc59e53ab8ef38))
+* **exec-lib:** vendor hyprland toplevel mapping protocol ([137c31e](https://github.com/H3rmt/hyprshell/commit/137c31ea1860187cd0abb44e2fbd47bb4f50dd8c))
+* **exec-lib:** vendor hyprland toplevel mapping protocol ([c737df6](https://github.com/H3rmt/hyprshell/commit/c737df6e8fa669c247f7d9e1f660a4abd5d0629f))
+* move live capture behind flag ([d2e179e](https://github.com/H3rmt/hyprshell/commit/d2e179e35e5a992e4d1cee23905b9b20d83f8619))
+* **overview/switch:** refresh thumbnail in private method ([f9224f6](https://github.com/H3rmt/hyprshell/commit/f9224f6244a3a917d8d59b63c9c9a95264b9bc10))
+* refactor live image capture options ([712a863](https://github.com/H3rmt/hyprshell/commit/712a863d9c1a0d0d43aca03ef2b1f33a8e1f3cfa))
+* **switch:** route click close through CloseSwitch input ([b2ec3b2](https://github.com/H3rmt/hyprshell/commit/b2ec3b2b1292081d088746e9d8914ec4184b8fe4))
+* update justfile ([4b766be](https://github.com/H3rmt/hyprshell/commit/4b766be8c958dcb65a8854cc6d44f3d6e656a84c))
+* **windows-lib:** refresh interval conf, expose new thumbnail_refresh_ms ([53645c6](https://github.com/H3rmt/hyprshell/commit/53645c6b3665019d5d990f463c2848b9c9bf7379))
+
+
+### Documentation
+
+* **capture_utils:** document create_texture function ([4c81ec8](https://github.com/H3rmt/hyprshell/commit/4c81ec88c7f3d98c8ea4d39fda6ff03c5f6625a4))
+* **capture:** document CaptureOutput and DmabufResult types ([cd7b8d1](https://github.com/H3rmt/hyprshell/commit/cd7b8d1db7191c84df7d1fa7947ab977d54b6850))
+* small docs updates ([8d71eaf](https://github.com/H3rmt/hyprshell/commit/8d71eaf15c87aa85cc681aae14bdbd43a42a8019))
+* update readme ([5e8b723](https://github.com/H3rmt/hyprshell/commit/5e8b72392ef28b8e04714020b3b816ed464a324e))
+* update readme ([38d4792](https://github.com/H3rmt/hyprshell/commit/38d4792c63a4ce2f38ff0c2c2b76f14c767451b9))
+
 ## [4.10.8](https://github.com/H3rmt/hyprshell/compare/v4.10.7...v4.10.8) (2026-06-10)
 
 
