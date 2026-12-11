@@ -2,7 +2,9 @@ use crate::data::{SortConfig, collect_data};
 use crate::next::{find_next_client, find_next_workspace};
 use crate::shared::{Workspaces, WorkspacesInit, WorkspacesInput, WorkspacesOutput};
 use crate::switch::clients::{Clients, ClientsInit, ClientsOutput};
-use core_lib::{Active, ByFirst, ClientId, Direction, HyprlandData, SWITCH_NAMESPACE, WorkspaceAddress};
+use core_lib::{
+    Active, ByFirst, ClientId, Direction, HyprlandData, SWITCH_NAMESPACE, WorkspaceAddress,
+};
 use exec_lib::switch::{switch_client, switch_workspace};
 use gtk4_layer_shell::{KeyboardMode, Layer, LayerShell};
 use regex::Regex;
