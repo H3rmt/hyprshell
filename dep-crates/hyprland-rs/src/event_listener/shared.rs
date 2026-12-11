@@ -139,6 +139,30 @@ pub(crate) fn event_primer_noexec(
     Ok(events)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::{Event, WorkspaceType, event_parser};
+
+    #[test]
+    fn non_numeric_workspace_addresses_do_not_fail_event_parsing() {
+        let events = event_parser("movewindowv2>>0x1234,1A,1A\nworkspacev2>>1A,1A")
+            .expect("named workspace addresses should not abort event parsing");
+
+        assert_eq!(events.len(), 2);
+        assert!(matches!(
+            &events[0],
+            Event::WindowMoved(data)
+                if data.workspace_id == 0
+                    && data.workspace_name == WorkspaceType::Regular("1A".to_string())
+        ));
+        assert!(matches!(
+            &events[1],
+            Event::WorkspaceChanged(data)
+                if data.id == 0 && data.name == WorkspaceType::Regular("1A".to_string())
+        ));
+    }
+}
+
 #[cfg(any(feature = "async-lite", feature = "tokio"))]
 pub(crate) trait HasAsyncExecutor {
     async fn event_executor_async(&mut self, event: Event) -> crate::Result<()>;
