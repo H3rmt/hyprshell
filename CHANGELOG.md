@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.10.11](https://github.com/H3rmt/hyprshell/compare/v4.10.10...v4.10.11) (2026-12-11)
+
+
+### Features
+
+* **switch:** focus the clicked window ([57b6678](https://github.com/H3rmt/hyprshell/commit/57b6678bfc5b0e5760dcdef3f0d8df14fd7917ee))
+
+
+### Bug Fixes
+
+* **hyprland:** tolerate workspace addresses in event parsing ([aa9c844](https://github.com/H3rmt/hyprshell/commit/aa9c844dce987ee8b9bd63dc41c3faee5dc63487))
+
+
+### Code Refactoring
+
+* **switch:** route click close through CloseSwitch input ([bcb7afc](https://github.com/H3rmt/hyprshell/commit/bcb7afc251269c8273ba1028e0c877d37cc2d1ee))
+
+
+### Documentation
+
+* add 4.10.11 update notes ([685138d](https://github.com/H3rmt/hyprshell/commit/685138d2ab9991c145aa977e719a05fead60fa95))
+* add 4.10.11 update notification ([4b81ef9](https://github.com/H3rmt/hyprshell/commit/4b81ef92124f8bf7b63ffef415e471f60311cc91))
+* include switch refactor in update notes ([e90ddcc](https://github.com/H3rmt/hyprshell/commit/e90ddcc224d7cb2b62f93d041b0650be08908afd))
+
+
+### Miscellaneous Chores
+
+* release as 4.10.11 ([60dc798](https://github.com/H3rmt/hyprshell/commit/60dc798b50ef823180c07ad9d222a4540e00c2ce))
+
 ## [4.10.10](https://github.com/H3rmt/hyprshell/compare/v4.10.9...v4.10.10) (2026-11-19)
 
 
